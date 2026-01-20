@@ -2,6 +2,7 @@
 
 namespace Yamous\Faker\LicensePlate\Extensions;
 
+use LogicException;
 use Xefi\Faker\Exceptions\MaximumTriesReached;
 use Xefi\Faker\Extensions\Extension;
 
@@ -52,12 +53,24 @@ class LicensePlateExtension extends Extension
 
     protected function getAllowedLetters(): string
     {
-        return str_replace($this->forbiddenLetters, '', $this->allowedLetters);
+        $letters = str_replace($this->forbiddenLetters, '', $this->allowedLetters);
+
+        if ($letters === '') {
+            throw new LogicException('No allowed letters available for license plate generation');
+        }
+
+        return $letters;
     }
 
     protected function getAllowedDigits(): string
     {
-        return str_replace($this->forbiddenDigits, '', $this->allowedDigits);
+        $digits = str_replace($this->forbiddenDigits, '', $this->allowedDigits);
+
+        if ($digits === '') {
+            throw new LogicException('No allowed digits available for license plate generation');
+        }
+
+        return $digits;
     }
 
     protected function isForbidden(string $plate): bool
